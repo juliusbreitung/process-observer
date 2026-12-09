@@ -1,5 +1,5 @@
 /* Offline cache for Process Observation. Bump VERSION whenever any file changes. */
-const VERSION = '0.7.1';
+const VERSION = '0.8.0';
 const CACHE = 'procobs-' + VERSION;
 const ASSETS = ['./', './manifest.webmanifest', './icon-192.png', './icon-512.png', './apple-touch-icon.png'];
 

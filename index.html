@@ -178,7 +178,7 @@ td.n,th.n{text-align:right;font-variant-numeric:tabular-nums}
 
 /* ---------- configuration ---------- */
 var KEY = 'procobs.v1';
-var APP_VERSION = '0.7.1';
+var APP_VERSION = '0.8.0';
 var WASTE = ['Transport','Inventory','Motion','Waiting','Overproduction','Overprocessing','Defects','Skills'];
 var CLS = {
   VA:   {name:'Value-adding', short:'VA'},
@@ -187,7 +187,7 @@ var CLS = {
   Q:    {name:'Unclear: NNVA or waste', short:'?'},
   U:    {name:'Unclassified', short:'–'}
 };
-var PROCS = ['goodsin','putaway','picking','linesupply','packing','shipping'];
+var PROCS = ['goodsin','putaway','picking','linesupply','assembly','packing','shipping'];
 var CATALOG = {
   goodsin: {label:'Goods Entry', acts:[
     {id:'gi_unload',  label:'Unload goods', cls:'VA'},
@@ -272,6 +272,26 @@ var CATALOG = {
     {id:'pa_repack', label:'Repack / rework', cls:'W', waste:'Defects'},
     {id:'pa_over',   label:'Wrong / oversized box', cls:'W', waste:'Overprocessing'},
     {id:'pa_idle',   label:'Idle / no work', cls:'W', waste:'Waiting'}
+  ]},
+  assembly: {label:'Assembly', acts:[
+    {id:'as_assemble', label:'Assemble parts', cls:'VA'},
+    {id:'as_fasten',   label:'Fasten (screw, bolt, rivet)', cls:'VA'},
+    {id:'as_press',    label:'Press / insert / fit', cls:'VA'},
+    {id:'as_connect',  label:'Connect cables / hoses', cls:'VA'},
+    {id:'as_pickpart', label:'Pick parts from bin / rack', cls:'NNVA'},
+    {id:'as_position', label:'Position / clamp workpiece', cls:'NNVA'},
+    {id:'as_tool',     label:'Get / put away tool', cls:'NNVA'},
+    {id:'as_inspect',  label:'Inspect / measure', cls:'NNVA'},
+    {id:'as_doc',      label:'Scan / document', cls:'NNVA'},
+    {id:'as_move',     label:'Move part to next station', cls:'NNVA'},
+    {id:'as_setup',    label:'Changeover / setup', cls:'NNVA'},
+    {id:'as_walk',     label:'Walk to fetch parts', cls:'W', waste:'Motion'},
+    {id:'as_search',   label:'Search parts / tools', cls:'W', waste:'Motion'},
+    {id:'as_waitpart', label:'Wait for parts', cls:'W', waste:'Waiting'},
+    {id:'as_waitup',   label:'Wait for upstream / machine', cls:'W', waste:'Waiting'},
+    {id:'as_fault',    label:'Equipment fault', cls:'W', waste:'Waiting'},
+    {id:'as_rework',   label:'Rework / repair', cls:'W', waste:'Defects'},
+    {id:'as_idle',     label:'Idle / no work', cls:'W', waste:'Waiting'}
   ]},
   shipping: {label:'Shipping', acts:[
     {id:'sh_load',     label:'Load truck', cls:'VA'},
